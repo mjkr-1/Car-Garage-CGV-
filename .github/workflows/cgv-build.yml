@@ -1,0 +1,27 @@
+name: CGV build and headless simulation tests
+on:
+  push:
+    paths:
+      - 'nightshift_ultimate.c'
+      - 'race_physics.h'
+      - 'tests/**'
+      - 'Makefile'
+      - '.github/workflows/cgv-build.yml'
+  pull_request:
+    paths:
+      - 'nightshift_ultimate.c'
+      - 'race_physics.h'
+      - 'tests/**'
+      - 'Makefile'
+      - '.github/workflows/cgv-build.yml'
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install OpenGL/GLUT dependencies
+        run: sudo apt-get update && sudo apt-get install -y freeglut3-dev libglu1-mesa-dev
+      - name: Build GUI application
+        run: make
+      - name: Test standalone race physics
+        run: make test
