@@ -1,0 +1,7 @@
+nightshift_ultimate
+tests/test_physics
+nightshift_capture_*.ppm
+nightshift_build.txt
+nightshift_race_history.csv
+nightshift_best.txt
+.DS_Store

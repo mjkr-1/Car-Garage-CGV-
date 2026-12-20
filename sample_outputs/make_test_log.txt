@@ -1,0 +1,8 @@
+cc -std=c11 -Wall -Wextra -Werror tests/test_physics.c -o tests/test_physics -lm
+./tests/test_physics
+NIGHTSHIFT v3 - 402 m headless simulation
+STREET       9.52 s
+SPORT        7.94 s
+TRACK        7.04 s
+TRACK+NITRO  5.92 s
+PASS: profile ordering, nitro effect, delta-time guards and distance conversion
